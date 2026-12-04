@@ -212,19 +212,23 @@ var T = [
 { tipo:"capa",
   olho:"Pesquisa de satisfação",
   titulo:"Imersão <em>Liderança com Propósito</em>",
-  texto:"Obrigado por passar o sábado com a gente. Antes de irmos para a parte boa, conta para a gente o que funcionou, o que precisa mudar e o que você quer ver num próximo encontro. Você pode responder sem se identificar.",
+  texto:"Obrigado por passar o sábado com a gente. Antes de irmos para a parte boa, conta para a gente o que funcionou, o que precisa mudar e qual o seu próximo passo.",
   botao:"Começar" },
+
+{ tipo:"aberta", olho:"Para começar", campo:"01 · Nome", curto:true,
+  titulo:"Para começar, <em>digite o seu nome</em>",
+  placeholder:"Seu nome" },
 
 { tipo:"escalas", olho:"O que mudou",
   titulo:"Pensando na sua confiança para liderar pessoas — dar feedback, se posicionar, conduzir conversas difíceis — <em>onde você estava quando chegou e onde está agora?</em>",
   escalas:[
-    { campo:"01a · Confiança ao chegar", rot:"Quando cheguei", de:0, ate:10,
+    { campo:"02a · Confiança ao chegar", rot:"Quando cheguei", de:0, ate:10,
       esq:"Muito insegura", dir:"Muito confiante" },
-    { campo:"01b · Confiança agora",     rot:"Agora",          de:0, ate:10,
+    { campo:"02b · Confiança agora",     rot:"Agora",          de:0, ate:10,
       esq:"Muito insegura", dir:"Muito confiante" }
   ] },
 
-{ tipo:"multi", olho:"O dia", campo:"02 · Momentos mais úteis", max:2,
+{ tipo:"multi", olho:"O dia", campo:"03 · Momentos mais úteis", max:2,
   titulo:"Qual momento de hoje foi <em>mais útil para a sua liderança?</em>",
   ajuda:"Escolha até dois.",
   ops:[
@@ -235,7 +239,7 @@ var T = [
     ["Mentoria coletiva","As suas perguntas respondidas na roda, com o orientador"]
   ] },
 
-{ tipo:"multi", olho:"O que fica", campo:"03 · O que já vai usar",
+{ tipo:"multi", olho:"O que fica", campo:"04 · O que já vai usar",
   titulo:"O que você <em>já vai usar</em> na sua liderança?",
   ajuda:"Quantos quiser.",
   ops:[
@@ -247,7 +251,7 @@ var T = [
     ["Ainda estou digerindo o dia",""]
   ] },
 
-{ tipo:"escala", olho:"Quem conduziu", campo:"04 · Condução do time", auto:true,
+{ tipo:"escala", olho:"Quem conduziu", campo:"05 · Condução do time", auto:true,
   titulo:"Como você avalia <em>a condução do time do Voz do Ser?</em>",
   ajuda:"De 1 a 5, sendo 5 a melhor avaliação.",
   de:1, ate:5, esq:"Deixou a desejar", dir:"Excelente" },
@@ -256,11 +260,11 @@ var T = [
   titulo:"E a estrutura do dia — <em>o espaço e a alimentação?</em>",
   ajuda:"De 1 a 5, sendo 5 a melhor avaliação.",
   linhas:[
-    ["05a · Espaço","O espaço do Instituto","Salas, conforto e ambiente"],
-    ["05b · Alimentação","A alimentação","Café da manhã e café do intervalo"]
+    ["06a · Espaço","O espaço do Instituto","Salas, conforto e ambiente"],
+    ["06b · Alimentação","A alimentação","Café da manhã e café do intervalo"]
   ] },
 
-{ tipo:"opcao", olho:"O desenho do dia", campo:"06 · Ritmo do dia", auto:true,
+{ tipo:"opcao", olho:"O desenho do dia", campo:"07 · Ritmo do dia", auto:true,
   titulo:"Um sábado inteiro, das 9h às 18h. <em>O ritmo foi adequado?</em>",
   ops:[
     ["Foi longo demais",""],
@@ -268,11 +272,11 @@ var T = [
     ["Ritmo certo",""]
   ] },
 
-{ tipo:"escala", olho:"Daqui para a frente", campo:"07 · Recomendação (0 a 10)", auto:true,
+{ tipo:"escala", olho:"Daqui para a frente", campo:"08 · Recomendação (0 a 10)", auto:true,
   titulo:"De 0 a 10, o quanto você <em>recomendaria o Voz do Ser</em> a um colega?",
   de:0, ate:10, esq:"De jeito nenhum", dir:"Com certeza" },
 
-{ tipo:"multi", olho:"Para o grupo", campo:"08 · O que aprofundar com o time",
+{ tipo:"multi", olho:"Para o grupo", campo:"09 · O que aprofundar com o time",
   titulo:"O que vocês gostariam de <em>aprofundar num próximo encontro?</em>",
   ajuda:"Pensando na liderança da ARVË como grupo. Quantos quiser.",
   ops:[
@@ -284,7 +288,7 @@ var T = [
     ["Presença, voz e falar em público",""]
   ] },
 
-{ tipo:"multi", olho:"E para você", campo:"09 · Próximo passo pessoal",
+{ tipo:"multi", olho:"E para você", campo:"10 · Próximo passo pessoal",
   titulo:"Olhando para o seu processo, qual seria <em>o seu próximo passo?</em>",
   ajuda:"Agora pensando só em você, não no time. Quantos fizerem sentido.",
   ops:[
@@ -294,19 +298,18 @@ var T = [
     ["Me preparar para falar em público","Apresentações, reuniões grandes, momentos de exposição"],
     ["Aprofundar autoconhecimento numa imersão","Um fim de semana inteiro olhando para mim"],
     ["Estudar a metodologia a fundo","Um curso mais longo, com aulas ao longo do ano"],
-    ["Quero conversar com o Voz do Ser sobre isso","Deixe seu nome e contato na última tela"],
+    ["Quero conversar com o Voz do Ser sobre isso","A gente te procura depois do encontro"],
     ["Ainda não sei, mas quero continuar",""]
   ] },
 
-{ tipo:"aberta", olho:"Em suas palavras", campo:"10 · O que mudou no seu olhar",
+{ tipo:"aberta", olho:"Em suas palavras", campo:"11 · O que mudou no seu olhar",
   titulo:"O que mudou na forma como você enxerga <em>a sua liderança</em> depois deste dia?",
   placeholder:"Duas ou três linhas bastam." },
 
-{ tipo:"aberta", olho:"Em suas palavras", campo:"11 · Comentário livre", opcional:true,
+{ tipo:"aberta", olho:"Em suas palavras", campo:"12 · Comentário livre", opcional:true,
   titulo:"Por último: <em>o espaço é seu.</em>",
   ajuda:"Se quiser acrescentar um comentário, escreva aqui. Se não, é só concluir.",
-  placeholder:"", discreta:true,
-  nome:{ campo:"12 · Nome e contato (opcional)", rotulo:"Se você marcou que quer conversar com a gente, ou se quiser se identificar, deixe seu nome e um contato. É opcional." } },
+  placeholder:"", discreta:true },
 
 { tipo:"fim",
   olho:"Respostas recebidas · Obrigado",
@@ -383,8 +386,12 @@ function pinta(){
       break;
 
     case "aberta":
-      h += '<textarea id="txt"' + (t.discreta ? ' class="discreta"' : "") +
-           ' placeholder="' + esc(t.placeholder || "") + '">' + esc(R[t.campo] || "") + "</textarea>";
+      if (t.curto){
+        h += '<input type="text" id="txt" placeholder="' + esc(t.placeholder || "") + '" value="' + esc(R[t.campo] || "") + '">';
+      } else {
+        h += '<textarea id="txt"' + (t.discreta ? ' class="discreta"' : "") +
+             ' placeholder="' + esc(t.placeholder || "") + '">' + esc(R[t.campo] || "") + "</textarea>";
+      }
       if (t.nome){
         h += '<p class="mini" style="margin-top:18px;margin-bottom:0;">' + esc(t.nome.rotulo) + "</p>";
         h += '<input type="text" id="nome" value="' + esc(R[t.nome.campo] || "") + '">';
