@@ -90,6 +90,7 @@ p.forte{color:var(--cream)}
   font-family:var(--corpo);font-size:16px;font-weight:700;cursor:pointer;
   background:var(--acao);color:var(--acaoTexto);
   transition:transform .14s ease,opacity .2s ease;margin-top:14px}
+a.btn{text-align:center;text-decoration:none;line-height:1.3}
 .btn:active{transform:scale(.985)}
 .btn:disabled{opacity:.4;cursor:wait}
 .voltar{display:block;background:none;border:0;color:rgb(var(--tintaRGB)/.46);
@@ -107,6 +108,7 @@ p.forte{color:var(--cream)}
   width:19px;height:19px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgb(var(--tintaRGB)/.3);
   transition:box-shadow .18s ease,background .18s ease}
 .op.caixa:before{border-radius:5px}
+a.op{text-decoration:none;display:block}
 .op:active{transform:scale(.99)}
 .op.on{background:rgb(var(--aRGB)/.16);box-shadow:inset 0 0 0 1.5px var(--tiff)}
 .op.on:before{background:var(--tiff);box-shadow:inset 0 0 0 1.5px var(--tiff),0 0 0 4px rgb(var(--aRGB)/.2)}
@@ -198,10 +200,52 @@ var CFG = {
   evento:   "Imersão Liderança com Propósito",
   data:     "05 de dezembro de 2026",
   assunto:  "Pesquisa de satisfação · Imersão Liderança com Propósito · ARVË",
-  destino:  "a82b9ba4734eac7637f50228de12d4df"   /* código do FormSubmit, no lugar do e-mail */
+  destino:  "a82b9ba4734eac7637f50228de12d4df",  /* código do FormSubmit, no lugar do e-mail */
+
+  /* O Apps Script grava na planilha e manda o certificado por e-mail.
+     Enquanto estiver COLE_AQUI, a página usa só o FormSubmit. */
+  script:   "https://script.google.com/macros/s/AKfycbwToFgrs8RO_p2tyvHnA71SUgHcv59qBtGcaB2gGjLb6-3_kPVLcocLZVkeQsECEL8/exec"
 };
 var AJAX     = "https://formsubmit.co/ajax/" + CFG.destino,
     CLASSICO = "https://formsubmit.co/" + CFG.destino;
+
+/* ===================================================================
+   CERTIFICADOS
+   Os PDFs ficam no Drive da Silvia, na pasta CERTIFICADOS/PDF, com
+   permissao "qualquer pessoa com o link". Cada pessoa é encontrada
+   pelo nome que digitou na primeira tela: a busca compara sem acento,
+   sem maiúscula e aceita as variações de grafia listadas em "chaves".
+   =================================================================== */
+var CERT = [
+  { nome:"Graziani França Bernardelli", id:"1cXQLXRa94VFtyzMAqtrgWKRc5IDmVRFK", chaves:["graziani","grasiani","bernardelli"] },
+  { nome:"Débora Moura dos Santos",     id:"1RtG1bTRLRZ_zlpsTQ3LleII6jjZrs3VP", chaves:["debora","deborah","moura"] },
+  { nome:"Fabrício Oliveira",           id:"1T6XwTi6vSbYoYm-NmFcvn3K2yVyVC-Ab", chaves:["fabricio","fabrisio","oliveira"] },
+  { nome:"Andressa Pires",              id:"1naVCGPefDNNpw8S4rFEzb770G7uCp7Uh", chaves:["andressa","pires"] },
+  { nome:"Raphaella Cintra Ferreira Rocha", id:"1e_I0VeLIZe38O2_7TFzgQRtSB7XFr38u", chaves:["raphaella","rafaella","raphaela","rafaela","cintra"] },
+  { nome:"Gabriella Fernandes",         id:"1quSqkCyazuRg3T2TDp-DL4L4b7dZTQvx", chaves:["gabriella","gabriela","fernandes"] },
+  { nome:"Silmara de Jesus Lima Mendes",id:"1oqM9hkSCU2dbTXKSQBivzdY0p8kAUb9O", chaves:["silmara","mendes"] },
+  { nome:"Francisa Adriana Gregório",   id:"1hd_gTglayoxUj-lcn_k_2OnHc_8RW9MR", chaves:["francisa","francisca","adriana","gregorio"] },
+  { nome:"Tamira Macedo",               id:"1TILD5tIy5axTKFUbuR3izkFgF1BROWTn", chaves:["tamira","macedo"] },
+  { nome:"Cristiane Almeida Leite",     id:"1SzJ5w0awvAtkSbTEE7DhjnU9dblr8fnD", chaves:["cristiane","cristiana","leite"] },
+  { nome:"Talita Duda Pereira",         id:"1AqfVJfrBcfPiR2uzMJpP7p1ngLAd8cZU", chaves:["talita","duda"] },
+  { nome:"Luiza Mateus",                id:"1lrBbqDUp4VWeNFE_ZU9h7MYZmwiF7Div", chaves:["luiza","luisa","mateus"] }
+];
+function baixar(id){ return "https://drive.google.com/uc?export=download&id=" + id; }
+function semAcento(s){
+  return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+}
+function achaCert(){
+  var n = semAcento(R["01 · Nome"]), achados = [];
+  if (n.length < 3) return null;
+  CERT.forEach(function(c){
+    var bate = false;
+    c.chaves.forEach(function(k){ if (n.indexOf(k) >= 0) bate = true; });
+    if (bate) achados.push(c);
+  });
+  /* se o nome escrito casar com mais de uma pessoa, melhor mostrar a lista
+     do que entregar o certificado errado */
+  return achados.length === 1 ? achados[0] : null;
+}
 
 /* ===================================================================
    AS PERGUNTAS
@@ -212,7 +256,7 @@ var T = [
 { tipo:"capa",
   olho:"Pesquisa de satisfação",
   titulo:"Imersão <em>Liderança com Propósito</em>",
-  texto:"Obrigado por passar o sábado com a gente. Antes de irmos para a parte boa, conta para a gente o que funcionou, o que precisa mudar e qual o seu próximo passo.",
+  texto:"Obrigado por passar o sábado com a gente. Conta para a gente o que funcionou, o que precisa mudar e qual o seu próximo passo. No final, você pega o seu certificado.",
   botao:"Começar" },
 
 { tipo:"aberta", olho:"Para começar", campo:"01 · Nome", curto:true,
@@ -314,7 +358,7 @@ var T = [
 { tipo:"fim",
   olho:"Respostas recebidas · Obrigado",
   titulo:"Muito obrigado, <em>e até a próxima!</em>",
-  texto:"Contem com a gente sempre que precisarem." }
+  texto:"Agora pegue o seu certificado de participação." }
 
 ];
 
@@ -401,6 +445,20 @@ function pinta(){
 
     case "fim":
       h = '<div class="selo">✓</div>' + h;
+      var c = achaCert();
+      if (c){
+        h += '<a class="btn" id="cert" href="' + baixar(c.id) + '" download>Baixar o meu certificado</a>';
+        h += '<p class="mini" style="margin-top:12px;">Certificado de ' + esc(c.nome) +
+             '. Se o download não começar, <a href="https://drive.google.com/file/d/' + c.id +
+             '/view" target="_blank" rel="noopener" style="color:var(--neon)">abra por aqui</a>.</p>';
+      } else {
+        h += '<p class="mini" style="margin-top:4px;">Toque no seu nome para baixar o certificado:</p>';
+        h += '<div class="opcoes" style="margin-top:12px;">';
+        CERT.forEach(function(p){
+          h += '<a class="op" style="padding-left:20px" href="' + baixar(p.id) + '" download>' + esc(p.nome) + "</a>";
+        });
+        h += "</div>";
+      }
       break;
   }
 
@@ -549,6 +607,21 @@ function envia(){
   var ir = document.getElementById("ir");
   if (ir){ ir.disabled = true; ir.innerHTML = 'Enviando <span class="carregando"></span>'; }
 
+  /* 1 · o Apps Script: grava na planilha e manda o certificado por e-mail.
+     É "no-cors" porque o Google responde de outro domínio; não dá para ler
+     a resposta, mas o POST chega. Por isso o FormSubmit continua rodando
+     em seguida: ele é quem confirma que a resposta foi registrada. */
+  if (CFG.script.indexOf("COLE_AQUI") < 0){
+    try {
+      fetch(CFG.script, {
+        method:"POST", mode:"no-cors",
+        headers:{ "Content-Type":"text/plain;charset=utf-8" },
+        body: JSON.stringify(dados())
+      }).catch(function(){});
+    } catch(ignora){}
+  }
+
+  /* 2 · o FormSubmit: a cópia por e-mail para o Voz do Ser */
   var prazo = setTimeout(enviaClassico, 9000);
 
   fetch(AJAX, {
